@@ -1,6 +1,6 @@
-target/ 
-uploads/ 
-.idea/ 
-.vscode/ 
-*.log 
+target/
+uploads/
+.idea/
+.vscode/
+*.log
 src/main/resources/application.properties
