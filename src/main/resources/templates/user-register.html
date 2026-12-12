@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Data User Registration - BlockAuth</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
+        body { display: flex; min-height: 100vh; background: #f4f6fb; color: #1f2937; }
+        .sidebar { width: 240px; background: #0d1526; color: #fff; padding: 24px 16px; flex-shrink: 0; }
+        .brand { font-size: 20px; font-weight: 700; margin-bottom: 28px; padding-left: 8px; }
+        .nav-link { display: block; color: #cbd5e1; text-decoration: none; padding: 12px 14px; border-radius: 8px; margin-bottom: 6px; font-size: 14px; }
+        .nav-link:hover, .nav-link.active { background: #1e293b; color: #fff; }
+        .main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px; }
+        .form-card { width: 100%; max-width: 480px; background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+        h2 { margin-bottom: 18px; color: #111827; text-align: center; }
+        .field { margin-bottom: 14px; }
+        label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+        input, select { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; }
+        button { width: 100%; padding: 11px; background: #0f766e; color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; }
+        .err { background: #fee2e2; color: #991b1b; padding: 10px; border-radius: 8px; margin-bottom: 14px; font-size: 13px; }
+        .foot { text-align: center; margin-top: 14px; font-size: 13px; }
+    </style>
+</head>
+<body>
+<div class="sidebar">
+    <div class="brand">BlockAuth</div>
+    <a class="nav-link" href="/">Home</a>
+    <a class="nav-link" href="/portal">Access Portal</a>
+    <a class="nav-link" href="/owner/login">Data Owner</a>
+    <a class="nav-link active" href="/user/login">Data User</a>
+    <a class="nav-link" href="/cloud/login">Cloud Server</a>
+    <a class="nav-link" href="/network/1">Network 1 (Block 1)</a>
+    <a class="nav-link" href="/network/2">Network 2 (Block 2)</a>
+</div>
+<div class="main">
+    <div class="form-card">
+        <h2>Data User Registration</h2>
+        <div class="err" th:if="${error}" th:text="${error}"></div>
+        <form action="/user/register" method="post" enctype="multipart/form-data">
+            <div class="field"><label>Username</label><input type="text" name="username" required></div>
+            <div class="field"><label>Password</label><input type="password" name="password" required></div>
+            <div class="field"><label>Mobile</label><input type="text" name="mobile"></div>
+            <div class="field"><label>Mail</label><input type="email" name="email"></div>
+            <div class="field"><label>DOB</label><input type="text" name="dob" placeholder="25/09/2003"></div>
+            <div class="field">
+                <label>Gender</label>
+                <select name="gender">
+                    <option value="Female">Female</option>
+                    <option value="Male">Male</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="field"><label>Profile Picture</label><input type="file" name="profilePic" accept="image/*"></div>
+            <button type="submit">Register</button>
+        </form>
+        <div class="foot">Already have an account? <a href="/user/login">Login</a></div>
+    </div>
+</div>
+</body>
+</html>

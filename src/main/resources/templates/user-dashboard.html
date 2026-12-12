@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Data User Dashboard - BlockAuth</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
+        body { display: flex; min-height: 100vh; background: #f4f6fb; color: #1f2937; }
+        .sidebar { width: 240px; background: #0d1526; color: #fff; padding: 24px 16px; flex-shrink: 0; }
+        .profile-top { text-align: center; margin-bottom: 24px; }
+        .avatar { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; border: 2px solid #2dd4bf; margin-bottom: 8px; }
+        .nav-link { display: block; color: #cbd5e1; text-decoration: none; padding: 11px 14px; border-radius: 8px; margin-bottom: 6px; font-size: 14px; }
+        .nav-link:hover, .nav-link.active { background: #1e293b; color: #fff; }
+        .main { flex: 1; padding: 28px; }
+        .banner { background: linear-gradient(120deg, #059669, #10b981); color: #fff; padding: 22px; border-radius: 12px; margin-bottom: 20px; }
+        .panel { background: #fff; padding: 22px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); margin-bottom: 20px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 16px; }
+        .info-box { border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px; }
+        .info-label { font-size: 11px; color: #6b7280; text-transform: uppercase; font-weight: 700; }
+        .info-val { font-size: 16px; font-weight: 700; margin-top: 4px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        th, td { padding: 11px; border-bottom: 1px solid #e5e7eb; text-align: left; font-size: 13px; }
+        th { background: #f8fafc; }
+        .btn { background: #2563eb; color: #fff; border: none; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-weight: 600; text-decoration: none; display: inline-block; font-size: 13px; }
+        .btn-green { background: #16a34a; }
+        .msg { background: #dcfce7; color: #166534; padding: 10px; border-radius: 8px; margin-bottom: 14px; }
+        .err { background: #fee2e2; color: #991b1b; padding: 10px; border-radius: 8px; margin-bottom: 14px; }
+        input { padding: 9px 12px; border: 1px solid #d1d5db; border-radius: 8px; }
+    </style>
+</head>
+<body>
+<div class="sidebar">
+    <div class="profile-top">
+        <img class="avatar" th:if="${user != null && user.profilePic != null}" th:src="@{'/uploads/profiles/' + ${user.profilePic}}" alt="Profile">
+        <div style="font-weight:700;" th:text="${user != null ? user.username : 'User'}">User</div>
+    </div>
+    <a class="nav-link" th:classappend="${tab == 'profile'} ? 'active'" href="/user/dashboard?tab=profile">My Profile</a>
+    <a class="nav-link" th:classappend="${tab == 'files'} ? 'active'" href="/user/dashboard?tab=files">View Files &amp; Make Request</a>
+    <a class="nav-link" th:classappend="${tab == 'downloads'} ? 'active'" href="/user/dashboard?tab=downloads">Download Files</a>
+    <a class="nav-link" href="/user/logout">Logout</a>
+</div>
+<div class="main">
+    <div class="msg" th:if="${msg}" th:text="${msg}"></div>
+    <div class="err" th:if="${error}" th:text="${error}"></div>
+
+    <div th:if="${tab == 'profile'}" class="panel">
+        <div class="banner">
+            <h2>Data User Profile</h2>
+            <p style="font-size:13px; opacity:0.9;">Secure identity on decentralized blockchain network</p>
+        </div>
+        <div class="grid-2" th:if="${user != null}">
+            <div class="info-box"><div class="info-label">User ID</div><div class="info-val" th:text="'#' + ${user.id}">#1</div></div>
+            <div class="info-box"><div class="info-label">Full Name</div><div class="info-val" th:text="${user.username}">suba</div></div>
+            <div class="info-box"><div class="info-label">Mobile Number</div><div class="info-val" th:text="${user.mobile}">-</div></div>
+            <div class="info-box"><div class="info-label">Email Address</div><div class="info-val" th:text="${user.email}">-</div></div>
+            <div class="info-box"><div class="info-label">Date of Birth</div><div class="info-val" th:text="${user.dob}">-</div></div>
+            <div class="info-box"><div class="info-label">Gender</div><div class="info-val" th:text="${user.gender}">-</div></div>
+        </div>
+    </div>
+
+    <div th:if="${tab == 'files'}" class="panel">
+        <h2 style="margin-bottom:12px;">Available Remote Sensing Files</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th><th>Owner Name</th><th>IP Address</th><th>File Name</th><th>Category</th><th>File</th><th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="f : ${files}">
+                <td th:text="${f.id}">1</td>
+                <td th:text="${f.ownerName}">yuvasri</td>
+                <td th:text="${f.ipAddress}">127.0.0.1</td>
+                <td th:text="${f.fileName}">sat</td>
+                <td th:text="${f.categoryTag}">Harbour</td>
+                <td th:text="${f.originalFileName}">sat.jpg</td>
+                <td>
+                    <form th:action="@{'/user/request/' + ${f.id}}" method="post" style="display:inline;">
+                        <button class="btn btn-green" type="submit">Send Request</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div th:if="${tab == 'downloads'}" class="panel">
+        <h2 style="margin-bottom:12px;">Download Approved Files</h2>
+        <table>
+            <thead>
+            <tr>
+                <th>Request ID</th><th>User Name</th><th>Owner Name</th><th>File ID</th><th>File Name</th><th>Status</th><th>Approved Key (Demo Hint)</th><th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="r : ${requests}">
+                <td th:text="${r.id}">1</td>
+                <td th:text="${r.requesterUsername}">suba</td>
+                <td th:text="${r.ownerName}">yuvasri</td>
+                <td th:text="${r.fileId}">1</td>
+                <td th:text="${r.fileName}">image5.png</td>
+                <td th:text="${r.status}">WAITING</td>
+                <td th:text="${r.status == 'KEY_SENT' ? r.fileKey : 'Waiting for Cloud'}">-</td>
+                <td>
+                    <a class="btn" th:if="${r.status == 'KEY_SENT'}"
+                       th:href="@{'/user/dashboard?tab=downloads&downloadFileId=' + ${r.fileId}}">Download</a>
+                    <span th:if="${r.status != 'KEY_SENT'}">Pending</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <div th:if="${downloadFileId != null}" style="margin-top:24px; padding-top:18px; border-top:1px solid #e5e7eb;">
+            <h3 style="margin-bottom:10px;">Enter File Key to Decrypt &amp; Download</h3>
+            <form action="/user/download" method="post" style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                <input type="hidden" name="fileId" th:value="${downloadFileId}">
+                <label style="font-weight:600;">File Key:</label>
+                <input type="text" name="fileKey" placeholder="Enter File Key" required>
+                <button class="btn" type="submit">Download</button>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Access Portal - BlockAuth</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
+        body { display: flex; min-height: 100vh; background: #f4f6fb; color: #1f2937; }
+        .sidebar { width: 240px; background: #0d1526; color: #fff; padding: 24px 16px; flex-shrink: 0; }
+        .brand { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 700; margin-bottom: 28px; padding-left: 8px; }
+        .brand-badge { background: #2563eb; padding: 6px 10px; border-radius: 8px; font-size: 14px; }
+        .nav-link { display: block; color: #cbd5e1; text-decoration: none; padding: 12px 14px; border-radius: 8px; margin-bottom: 6px; font-size: 14px; }
+        .nav-link:hover, .nav-link.active { background: #1e293b; color: #fff; }
+        .main { flex: 1; padding: 28px; }
+        .page-title { font-size: 24px; margin-bottom: 20px; font-weight: 700; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-bottom: 20px; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+        .card { background: #fff; padding: 22px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .card h3 { margin-bottom: 8px; font-size: 18px; }
+        .card p { color: #6b7280; font-size: 14px; margin-bottom: 16px; line-height: 1.5; }
+        .btn { display: inline-block; background: #2563eb; color: #fff; text-decoration: none; padding: 10px 16px; border-radius: 8px; font-size: 14px; font-weight: 600; }
+        .meta { font-size: 12px; color: #374151; background: #f1f5f9; padding: 6px 10px; border-radius: 6px; display: inline-block; margin-bottom: 12px; }
+    </style>
+</head>
+<body>
+<div class="sidebar">
+    <div class="brand"><span class="brand-badge">BA</span> BlockAuth</div>
+    <a class="nav-link" href="/">Home</a>
+    <a class="nav-link active" href="/portal">Access Portal</a>
+    <a class="nav-link" href="/owner/login">Data Owner</a>
+    <a class="nav-link" href="/user/login">Data User</a>
+    <a class="nav-link" href="/cloud/login">Cloud Server</a>
+    <a class="nav-link" href="/network/1">Network 1 (Block 1)</a>
+    <a class="nav-link" href="/network/2">Network 2 (Block 2)</a>
+</div>
+<div class="main">
+    <div class="page-title">Access Portal</div>
+    <div class="grid-3">
+        <div class="card">
+            <h3>Data Owner</h3>
+            <p>Register account, request encryption &amp; secret keys, upload encrypted sensing data, and view network files.</p>
+            <a class="btn" href="/owner/login">Access Dashboard</a>
+        </div>
+        <div class="card">
+            <h3>Data User</h3>
+            <p>Register account, browse remote sensing files, request file access, and download using approved keys.</p>
+            <a class="btn" href="/user/login">Request Access</a>
+        </div>
+        <div class="card">
+            <h3>Cloud Server</h3>
+            <p>Authorize owners and users, generate owner keys, send decryption keys, and view system analytics.</p>
+            <a class="btn" href="/cloud/login">Cloud Console</a>
+        </div>
+    </div>
+    <div class="grid-2">
+        <div class="card">
+            <h3>Network 1 (Block 1)</h3>
+            <div class="meta" th:text="'Blocks Recorded: ' + ${block1Count}">Blocks Recorded: 0</div>
+            <p>Main blockchain network for core hash chaining and primary remote sensing file records.</p>
+            <a class="btn" href="/network/1">Explore Block 1</a>
+        </div>
+        <div class="card">
+            <h3>Network 2 (Block 2)</h3>
+            <div class="meta" th:text="'Blocks Recorded: ' + ${block2Count}">Blocks Recorded: 0</div>
+            <p>Sidechain network for scalable satellite metadata and verifiable block entries.</p>
+            <a class="btn" href="/network/2">Explore Block 2</a>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Data User Login - BlockAuth</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", Arial, sans-serif; }
+        body { display: flex; min-height: 100vh; background: #f4f6fb; color: #1f2937; }
+        .sidebar { width: 240px; background: #0d1526; color: #fff; padding: 24px 16px; flex-shrink: 0; }
+        .brand { font-size: 20px; font-weight: 700; margin-bottom: 28px; padding-left: 8px; }
+        .nav-link { display: block; color: #cbd5e1; text-decoration: none; padding: 12px 14px; border-radius: 8px; margin-bottom: 6px; font-size: 14px; }
+        .nav-link:hover, .nav-link.active { background: #1e293b; color: #fff; }
+        .main { flex: 1; display: flex; align-items: center; justify-content: center; padding: 24px; }
+        .login-card { width: 100%; max-width: 420px; background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+        .top { background: linear-gradient(135deg, #0f766e, #0d9488); color: #fff; padding: 24px; text-align: center; }
+        .body { padding: 24px; }
+        .field { margin-bottom: 14px; }
+        label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+        input { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 14px; }
+        button { width: 100%; padding: 12px; background: #0f766e; color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; }
+        .msg { background: #dcfce7; color: #166534; padding: 10px; border-radius: 8px; margin-bottom: 12px; font-size: 13px; }
+        .err { background: #fee2e2; color: #991b1b; padding: 10px; border-radius: 8px; margin-bottom: 12px; font-size: 13px; }
+        .foot { text-align: center; margin-top: 14px; font-size: 13px; }
+    </style>
+</head>
+<body>
+<div class="sidebar">
+    <div class="brand">BlockAuth</div>
+    <a class="nav-link" href="/">Home</a>
+    <a class="nav-link" href="/portal">Access Portal</a>
+    <a class="nav-link" href="/owner/login">Data Owner</a>
+    <a class="nav-link active" href="/user/login">Data User</a>
+    <a class="nav-link" href="/cloud/login">Cloud Server</a>
+    <a class="nav-link" href="/network/1">Network 1 (Block 1)</a>
+    <a class="nav-link" href="/network/2">Network 2 (Block 2)</a>
+</div>
+<div class="main">
+    <div class="login-card">
+        <div class="top">
+            <h2>Data User Login</h2>
+            <p style="font-size:13px; margin-top:4px; opacity:0.9;">Secure access to blockchain-verified remote sensing images</p>
+        </div>
+        <div class="body">
+            <div class="msg" th:if="${msg}" th:text="${msg}"></div>
+            <div class="err" th:if="${error}" th:text="${error}"></div>
+            <form action="/user/login" method="post">
+                <div class="field"><label>Username</label><input type="text" name="username" required></div>
+                <div class="field"><label>Password</label><input type="password" name="password" required></div>
+                <button type="submit">Login to Access Data</button>
+            </form>
+            <div class="foot">Don't have an account? <a href="/user/register">Register as New User</a></div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
